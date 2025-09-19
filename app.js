@@ -90,16 +90,8 @@ function loadWrongHistory() {
   return loadHistory(WRONG_HISTORY_KEY);
 }
 
-function saveWrongHistory(set) {
-  saveHistory(WRONG_HISTORY_KEY, set);
-}
-
 function loadCorrectHistory() {
   return loadHistory(CORRECT_HISTORY_KEY);
-}
-
-function saveCorrectHistory(set) {
-  saveHistory(CORRECT_HISTORY_KEY, set);
 }
 
 function calculateMasteryPercentage() {
@@ -252,8 +244,8 @@ function applyHistoryUpdate(questionId, isCorrect) {
     state.wrongHistory.add(questionId);
     state.correctHistory.delete(questionId);
   }
-  saveWrongHistory(state.wrongHistory);
-  saveCorrectHistory(state.correctHistory);
+  saveHistory(WRONG_HISTORY_KEY, state.wrongHistory);
+  saveHistory(CORRECT_HISTORY_KEY, state.correctHistory);
   updateMasteryIndicator();
   renderManualList();
 }
