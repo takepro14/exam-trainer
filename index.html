@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>鉄道設計技士共通試験 学習アプリ</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app" aria-live="polite">
+      <header class="app__header">
+        <div>
+          <h1>鉄道設計技士 共通試験 トレーナー</h1>
+          <p class="app__subtitle">共通試験を4択クイズで復習しましょう。</p>
+        </div>
+        <div class="app__status">
+          <span id="progress" class="status__item" aria-live="polite"></span>
+          <span id="score" class="status__item"></span>
+        </div>
+      </header>
+
+      <section id="mode-panel" class="card card--mode" aria-labelledby="mode-heading">
+        <div class="mode-header">
+          <div>
+            <h2 id="mode-heading">出題モードを選択</h2>
+            <p class="mode-subtitle">対象年度を選んでから出題モードを指定してください。</p>
+          </div>
+          <div class="progress-pill" aria-live="polite">
+            <span class="progress-pill__label">攻略率</span>
+            <span id="mastery-value" class="progress-pill__value">0%</span>
+          </div>
+        </div>
+        <div class="year-selector">
+          <button class="year-card year-card--active" data-year="2024" aria-pressed="true">
+            <span class="year-card__year">2024</span>
+            <span class="year-card__status">利用中</span>
+          </button>
+          <button class="year-card year-card--soon" data-year="2023" aria-disabled="true">
+            <span class="year-card__year">2023</span>
+            <span class="year-card__status">Coming Soon</span>
+          </button>
+          <button class="year-card year-card--soon" data-year="2022" aria-disabled="true">
+            <span class="year-card__year">2022</span>
+            <span class="year-card__status">Coming Soon</span>
+          </button>
+        </div>
+        <div id="year-message" class="mode-message hidden" aria-live="polite"></div>
+        <p class="card__lead">学習したいスタイルに合わせて出題モードを選んでください。</p>
+        <div class="mode-actions">
+          <button id="mode-sequential" class="mode-btn" data-mode="sequential">順番に出題</button>
+          <button id="mode-random" class="mode-btn" data-mode="random">ランダム出題</button>
+          <button id="mode-manual" class="mode-btn" data-mode="manual">問題番号から選ぶ</button>
+        </div>
+      </section>
+
+      <section id="manual-panel" class="card card--manual hidden" aria-labelledby="manual-heading">
+        <div class="manual-header">
+          <h2 id="manual-heading">問題番号を選択</h2>
+          <button id="manual-back-btn" class="btn btn--ghost">モード選択へ戻る</button>
+        </div>
+        <p class="card__lead">
+          前回×の問題にはマークが表示されます。解きたい問題番号を選択してください。
+        </p>
+        <div id="manual-list" class="manual-list" role="list"></div>
+      </section>
+
+      <section id="quiz-card" class="card hidden" aria-labelledby="question-title">
+        <div class="card__meta">
+          <span id="question-id" class="chip chip--outline"></span>
+          <span id="history-flag" class="chip chip--warn hidden">前回×</span>
+          <div id="topic-tags" class="tag-list" aria-label="トピック"></div>
+        </div>
+        <h2 id="question-title" class="card__title"></h2>
+        <div id="media" class="media" aria-live="polite"></div>
+        <ul id="options" class="options" role="list"></ul>
+        <div id="answer-status" class="answer-status hidden" aria-live="polite"></div>
+        <div id="explanation" class="explanation hidden" role="note"></div>
+      </section>
+
+      <section id="result-panel" class="card card--result hidden" aria-live="polite"></section>
+
+      <footer class="app__footer">
+        <button id="exit-btn" class="btn btn--ghost hidden">モード選択へ戻る</button>
+        <button id="next-btn" class="btn" disabled>次の問題へ</button>
+        <button id="restart-btn" class="btn btn--ghost hidden">最初からやり直す</button>
+      </footer>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
